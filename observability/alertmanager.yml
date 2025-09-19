@@ -1,0 +1,30 @@
+global:
+  smtp_smarthost: 'localhost:587'
+  smtp_from: 'alerts@customer360.com'
+
+route:
+  group_by: ['alertname']
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 1h
+  receiver: 'executive-alerts'
+
+receivers:
+- name: 'executive-alerts'
+  email_configs:
+  - to: 'cto@company.com'
+    subject: 'Customer 360 Alert: {{ .GroupLabels.alertname }}'
+    body: |
+      Alert: {{ .GroupLabels.alertname }}
+      
+      {{ range .Alerts }}
+      Description: {{ .Annotations.description }}
+      Severity: {{ .Labels.severity }}
+      Time: {{ .StartsAt }}
+      {{ end }}
+  
+  slack_configs:
+  - api_url: 'https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK'
+    channel: '#customer360-alerts'
+    title: 'Customer 360 Alert'
+    text: '{{ range .Alerts }}{{ .Annotations.description }}{{ end }}'

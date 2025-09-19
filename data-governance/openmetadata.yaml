@@ -1,0 +1,38 @@
+source:
+  type: postgres
+  serviceName: customer360-postgres
+  serviceConnection:
+    config:
+      type: Postgres
+      hostPort: postgres:5432
+      username: postgres
+      password: postgres
+      database: customer360
+      sslMode: disable
+  sourceConfig:
+    config:
+      type: DatabaseMetadata
+      markDeletedTables: true
+      includeTables: true
+      includeViews: false
+      schemaFilterPattern:
+        includes:
+          - public
+      tableFilterPattern:
+        includes:
+          - customers
+          - locations
+          - location_events
+          - offers
+      
+sink:
+  type: metadata-rest
+  config: {}
+
+workflowConfig:
+  loggerLevel: INFO
+  openMetadataServerConfig:
+    hostPort: http://openmetadata-server:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: "eyJraWQiOiJHYjM4OWEtOWY3Ni1nZGpzLWE5MmotMDI0MmJrOTQzNTYiLCJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9"

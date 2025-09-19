@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:latest
+    pull_policy: never
+    environment:
+      POSTGRES_DB: customer360
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql/data
+
+  # customer360-api:
+  #   build: .
+  #   ports:
+  #     - "8000:8000"
+  #   depends_on:
+  #     - postgres
+  #   environment:
+  #     - DB_HOST=postgres
+  #     - DB_NAME=customer360
+  #     - DB_USER=postgres
+  #     - DB_PASSWORD=postgres
+  #   volumes:
+  #     - ./app:/app
+
+  # mailhog:
+  #   image: mailhog/mailhog
+  #   ports:
+  #     - "1025:1025"  # SMTP
+  #     - "8025:8025"  # Web UI
+
+volumes:
+  postgres_data:

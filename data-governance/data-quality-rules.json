@@ -1,0 +1,265 @@
+{
+  "data_quality_suite": {
+    "name": "Customer 360 Data Quality Rules",
+    "version": "1.0.0",
+    "description": "Comprehensive data quality validation rules for Customer 360 platform",
+    "tables": {
+      "customers": {
+        "rules": [
+          {
+            "rule_name": "customer_id_uniqueness",
+            "rule_type": "uniqueness",
+            "column": "id",
+            "description": "Customer ID must be unique across all records",
+            "severity": "CRITICAL",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "phone_format_validation",
+            "rule_type": "regex",
+            "column": "phone",
+            "pattern": "^\\+91\\d{10}$",
+            "description": "Phone number must follow Indian mobile format (+91XXXXXXXXXX)",
+            "severity": "ERROR",
+            "threshold": 95.0
+          },
+          {
+            "rule_name": "email_format_validation",
+            "rule_type": "regex",
+            "column": "email",
+            "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "description": "Email must be in valid format",
+            "severity": "ERROR",
+            "threshold": 98.0
+          },
+          {
+            "rule_name": "customer_name_completeness",
+            "rule_type": "completeness",
+            "column": "name",
+            "description": "Customer name cannot be null or empty",
+            "severity": "ERROR",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "tier_enum_validation",
+            "rule_type": "enum",
+            "column": "tier",
+            "allowed_values": ["premium", "regular"],
+            "description": "Customer tier must be either 'premium' or 'regular'",
+            "severity": "ERROR",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "balance_range_validation",
+            "rule_type": "range",
+            "column": "balance",
+            "min_value": 0,
+            "max_value": 100000,
+            "description": "Customer balance must be between 0 and 100,000 rupees",
+            "severity": "WARNING",
+            "threshold": 99.0
+          }
+        ]
+      },
+      "locations": {
+        "rules": [
+          {
+            "rule_name": "location_name_completeness",
+            "rule_type": "completeness",
+            "column": "name",
+            "description": "Location name cannot be null",
+            "severity": "ERROR",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "latitude_range_validation",
+            "rule_type": "range",
+            "column": "latitude",
+            "min_value": -90,
+            "max_value": 90,
+            "description": "Latitude must be between -90 and 90 degrees",
+            "severity": "CRITICAL",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "longitude_range_validation",
+            "rule_type": "range",
+            "column": "longitude",
+            "min_value": -180,
+            "max_value": 180,
+            "description": "Longitude must be between -180 and 180 degrees",
+            "severity": "CRITICAL",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "radius_positive_validation",
+            "rule_type": "range",
+            "column": "radius_meters",
+            "min_value": 1,
+            "max_value": 1000,
+            "description": "Geofence radius must be between 1 and 1000 meters",
+            "severity": "ERROR",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "partner_offers_json_validation",
+            "rule_type": "json_schema",
+            "column": "partner_offers",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "min_recharge": {"type": "number", "minimum": 0},
+                "coupon_value": {"type": "number", "minimum": 0},
+                "min_spend": {"type": "number", "minimum": 0}
+              }
+            },
+            "description": "Partner offers must be valid JSON with required fields",
+            "severity": "ERROR",
+            "threshold": 100.0
+          }
+        ]
+      },
+      "location_events": {
+        "rules": [
+          {
+            "rule_name": "customer_reference_integrity",
+            "rule_type": "referential_integrity",
+            "column": "customer_id",
+            "reference_table": "customers",
+            "reference_column": "id",
+            "description": "Customer ID must exist in customers table",
+            "severity": "CRITICAL",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "location_reference_integrity",
+            "rule_type": "referential_integrity",
+            "column": "location_id",
+            "reference_table": "locations",
+            "reference_column": "id",
+            "description": "Location ID must exist in locations table",
+            "severity": "CRITICAL",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "event_time_freshness",
+            "rule_type": "freshness",
+            "column": "event_time",
+            "max_age_hours": 24,
+            "description": "Location events should not be older than 24 hours",
+            "severity": "WARNING",
+            "threshold": 95.0
+          },
+          {
+            "rule_name": "event_type_enum_validation",
+            "rule_type": "enum",
+            "column": "event_type",
+            "allowed_values": ["entry", "exit", "dwell"],
+            "description": "Event type must be entry, exit, or dwell",
+            "severity": "ERROR",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "coordinate_precision_validation",
+            "rule_type": "precision",
+            "columns": ["latitude", "longitude"],
+            "decimal_places": 8,
+            "description": "GPS coordinates should have 8 decimal places precision",
+            "severity": "INFO",
+            "threshold": 90.0
+          }
+        ]
+      },
+      "offers": {
+        "rules": [
+          {
+            "rule_name": "coupon_code_uniqueness",
+            "rule_type": "uniqueness",
+            "column": "coupon_code",
+            "description": "Coupon codes must be unique",
+            "severity": "CRITICAL",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "offer_amount_positive",
+            "rule_type": "range",
+            "column": "amount",
+            "min_value": 1,
+            "max_value": 10000,
+            "description": "Offer amount must be between 1 and 10,000 rupees",
+            "severity": "ERROR",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "expiry_future_validation",
+            "rule_type": "temporal",
+            "column": "expires_at",
+            "condition": "future",
+            "description": "Offer expiry date must be in the future for active offers",
+            "severity": "ERROR",
+            "threshold": 95.0
+          },
+          {
+            "rule_name": "status_enum_validation",
+            "rule_type": "enum",
+            "column": "status",
+            "allowed_values": ["active", "used", "expired"],
+            "description": "Offer status must be active, used, or expired",
+            "severity": "ERROR",
+            "threshold": 100.0
+          },
+          {
+            "rule_name": "min_spend_logic_validation",
+            "rule_type": "business_rule",
+            "expression": "min_spend >= amount",
+            "description": "Minimum spend should be greater than or equal to offer amount",
+            "severity": "WARNING",
+            "threshold": 90.0
+          }
+        ]
+      }
+    },
+    "global_rules": [
+      {
+        "rule_name": "cross_table_consistency",
+        "rule_type": "consistency",
+        "description": "Ensure data consistency across related tables",
+        "validations": [
+          {
+            "name": "customer_offer_consistency",
+            "query": "SELECT COUNT(*) FROM offers o LEFT JOIN customers c ON o.customer_id = c.id WHERE c.id IS NULL",
+            "expected_result": 0,
+            "description": "All offers must have valid customer references"
+          },
+          {
+            "name": "location_event_consistency", 
+            "query": "SELECT COUNT(*) FROM location_events le LEFT JOIN locations l ON le.location_id = l.id WHERE l.id IS NULL",
+            "expected_result": 0,
+            "description": "All location events must have valid location references"
+          }
+        ]
+      }
+    ],
+    "monitoring": {
+      "schedule": "0 */6 * * *",
+      "notification_channels": ["email", "slack"],
+      "escalation_rules": [
+        {
+          "severity": "CRITICAL",
+          "threshold_breach": 1,
+          "action": "immediate_alert"
+        },
+        {
+          "severity": "ERROR", 
+          "threshold_breach": 5,
+          "action": "hourly_summary"
+        },
+        {
+          "severity": "WARNING",
+          "threshold_breach": 10,
+          "action": "daily_report"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "scenarios": [
+    {
+      "id": "mumbai_mall",
+      "name": "Mumbai Premium Customer",
+      "description": "High-value customer visits premium mall food court",
+      "customer": {
+        "name": "Sarah Johnson",
+        "phone": "+919876543001",
+        "email": "sarah.johnson@email.com",
+        "tier": "premium",
+        "balance": 850.0
+      },
+      "location": {
+        "name": "Phoenix MarketCity Food Court",
+        "partner": "mcdonalds",
+        "city": "Mumbai",
+        "latitude": 19.0896,
+        "longitude": 72.8656,
+        "geofence_radius": 100,
+        "min_recharge_amount": 250.0
+      },
+      "recharge_amount": 400.0,
+      "expected_offer_value": 50
+    },
+    {
+      "id": "bengaluru_tech",
+      "name": "Bengaluru Tech Professional", 
+      "description": "Tech professional visits premium coffee chain",
+      "customer": {
+        "name": "Raj Patel",
+        "phone": "+919876543002",
+        "email": "raj.patel@email.com", 
+        "tier": "gold",
+        "balance": 650.0
+      },
+      "location": {
+        "name": "Forum Mall Starbucks",
+        "partner": "starbucks",
+        "city": "Bengaluru",
+        "latitude": 12.9279,
+        "longitude": 77.6271,
+        "geofence_radius": 80,
+        "min_recharge_amount": 200.0
+      },
+      "recharge_amount": 350.0,
+      "expected_offer_value": 40
+    },
+    {
+      "id": "delhi_family",
+      "name": "Delhi Family Outing",
+      "description": "Family visits popular mall food chain",
+      "customer": {
+        "name": "Priya Sharma", 
+        "phone": "+919876543003",
+        "email": "priya.sharma@email.com",
+        "tier": "silver", 
+        "balance": 450.0
+      },
+      "location": {
+        "name": "Select City Walk KFC",
+        "partner": "kfc",
+        "city": "Delhi",
+        "latitude": 28.4595,
+        "longitude": 77.0266,
+        "geofence_radius": 90,
+        "min_recharge_amount": 180.0
+      },
+      "recharge_amount": 300.0,
+      "expected_offer_value": 35
+    },
+    {
+      "id": "chennai_student",
+      "name": "Chennai College Student",
+      "description": "Budget-conscious student visits quick service restaurant",
+      "customer": {
+        "name": "Arjun Kumar",
+        "phone": "+919876543004", 
+        "email": "arjun.kumar@email.com",
+        "tier": "bronze",
+        "balance": 250.0
+      },
+      "location": {
+        "name": "Express Avenue Subway",
+        "partner": "subway", 
+        "city": "Chennai",
+        "latitude": 13.0827,
+        "longitude": 80.2707,
+        "geofence_radius": 75,
+        "min_recharge_amount": 150.0
+      },
+      "recharge_amount": 200.0,
+      "expected_offer_value": 25
+    },
+    {
+      "id": "hyderabad_executive",
+      "name": "Hyderabad Business Executive",
+      "description": "Senior executive visits upscale dining location",
+      "customer": {
+        "name": "Meera Reddy",
+        "phone": "+919876543005",
+        "email": "meera.reddy@email.com",
+        "tier": "platinum", 
+        "balance": 1200.0
+      },
+      "location": {
+        "name": "Inorbit Mall Pizza Hut",
+        "partner": "pizzahut",
+        "city": "Hyderabad", 
+        "latitude": 17.4399,
+        "longitude": 78.3489,
+        "geofence_radius": 120,
+        "min_recharge_amount": 300.0
+      },
+      "recharge_amount": 500.0,
+      "expected_offer_value": 75
+    }
+  ],
+  "demo_settings": {
+    "api_timeout": 10,
+    "step_delay": 1,
+    "show_detailed_responses": false,
+    "auto_cleanup": false
+  },
+  "partner_templates": {
+    "mcdonalds": "Get ₹{amount} McDonald's voucher on minimum spend of ₹400!",
+    "starbucks": "Enjoy ₹{amount} off your next Starbucks order of ₹300+!",
+    "kfc": "₹{amount} KFC voucher on orders above ₹350!",
+    "subway": "Get ₹{amount} Subway credit on spend of ₹250+!",
+    "pizzahut": "₹{amount} Pizza Hut discount on orders ₹500+!"
+  }
+}
